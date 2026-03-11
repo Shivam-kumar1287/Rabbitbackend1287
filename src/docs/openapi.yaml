@@ -1,0 +1,41 @@
+openapi: 3.0.3
+info:
+  title: Sales Insight Automator API
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000
+paths:
+  /api/health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+  /api/upload:
+    post:
+      summary: Upload CSV/XLSX to generate AI summary and email it
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+                - email
+              properties:
+                file:
+                  type: string
+                  format: binary
+                email:
+                  type: string
+                  example: user@example.com
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad Request
+        '429':
+          description: Rate limited
+        '500':
+          description: Server error
